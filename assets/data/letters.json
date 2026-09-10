@@ -1,0 +1,56 @@
+[
+  {
+    "glyph": "ا",
+    "latin": "alif",
+    "pashtoName": "الف",
+    "pashtoOnly": false
+  },
+  {
+    "glyph": "ب",
+    "latin": "be",
+    "pashtoName": "بې",
+    "pashtoOnly": false
+  },
+  {
+    "glyph": "پ",
+    "latin": "pe",
+    "pashtoName": "پې",
+    "pashtoOnly": false
+  },
+  {
+    "glyph": "ټ",
+    "latin": "tte",
+    "pashtoName": "ټې",
+    "pashtoOnly": true
+  },
+  {
+    "glyph": "ډ",
+    "latin": "ddal",
+    "pashtoName": "ډال",
+    "pashtoOnly": true
+  },
+  {
+    "glyph": "ړ",
+    "latin": "rre",
+    "pashtoName": "ړې",
+    "pashtoOnly": true
+  },
+  {
+    "glyph": "ږ",
+    "latin": "zzhe",
+    "pashtoName": "ږې",
+    "pashtoOnly": true
+  },
+  {
+    "glyph": "ښ",
+    "latin": "xshin",
+    "pashtoName": "ښین",
+    "pashtoOnly": true
+  },
+  {
+    "glyph": "ڼ",
+    "latin": "nnun",
+    "pashtoName": "ڼون",
+    "pashtoOnly": true
+  }
+]
