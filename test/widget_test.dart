@@ -27,6 +27,7 @@ void main() {
 
     expect(find.byType(TracePage), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
+    expect(find.text('Draw over the letter with your finger.'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(TracePage))),
       TextDirection.rtl,
