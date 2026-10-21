@@ -113,6 +113,13 @@ class _TracePageState extends State<TracePage> {
                 ),
               ),
             ),
+            if (_hasTrace) ...[
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Mark as practised'),
+              ),
+            ],
           ],
         ),
       ),

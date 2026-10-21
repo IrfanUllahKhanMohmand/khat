@@ -1,8 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khat/data/letter_repository.dart';
 import 'package:khat/domain/entities/pashto_letter.dart';
 import 'package:khat/main.dart';
+import 'package:khat/presentation/pages/home_page.dart';
 import 'package:khat/presentation/pages/trace_page.dart';
+
+class _SeedRepository implements LetterRepository {
+  @override
+  Future<List<PashtoLetter>> loadAll() async {
+    return const [
+      PashtoLetter(
+        glyph: 'ا',
+        latin: 'alef',
+        pashtoName: 'الف',
+        pashtoOnly: false,
+      ),
+      PashtoLetter(
+        glyph: 'ښ',
+        latin: 'xshin',
+        pashtoName: 'ښین',
+        pashtoOnly: true,
+      ),
+    ];
+  }
+}
 
 void main() {
   test('marks the extra Pashto letters', () {
@@ -21,6 +43,7 @@ void main() {
 
     expect(find.text('خط'), findsOneWidget);
     expect(find.textContaining('ټ'), findsWidgets);
+    expect(find.textContaining('Practised 0 of'), findsOneWidget);
 
     await tester.tap(find.textContaining('ښ'));
     await tester.pumpAndSettle();
@@ -32,5 +55,20 @@ void main() {
       Directionality.of(tester.element(find.byType(TracePage))),
       TextDirection.rtl,
     );
+  });
+
+  testWidgets('marks a letter as practised', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomePage(
+          repository: _SeedRepository(),
+          initialPractised: {'ښ'},
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Practised 1 of 2'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
   });
 }
